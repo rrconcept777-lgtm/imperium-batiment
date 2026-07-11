@@ -529,6 +529,132 @@ h3 {
     var(--white);
 }
 
+.audit-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.audit-intro {
+  align-self: start;
+}
+
+.audit-form {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label,
+.consent-field {
+  color: var(--coal);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.field-optional {
+  color: var(--steel);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid #b8bcb5;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.3;
+}
+
+.form-field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible,
+.consent-field input:focus-visible {
+  outline: 3px solid rgba(184, 138, 52, 0.32);
+  outline-offset: 2px;
+  border-color: var(--brass-dark);
+}
+
+.consent-field {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.consent-field input {
+  width: 20px;
+  height: 20px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--forest);
+}
+
+.form-submit {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-submit .button {
+  width: 100%;
+  cursor: pointer;
+}
+
+.form-submit .button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+.form-status,
+.form-fallback {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status-success {
+  color: var(--forest);
+}
+
+.form-status-error {
+  color: #7f2f23;
+}
+
+.form-fallback a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .site-footer {
   width: min(100% - 32px, var(--max));
   margin: 0 auto;
@@ -570,6 +696,14 @@ h3 {
   .audit-actions .button {
     width: auto;
   }
+
+  .audit-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field-wide {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 780px) {
@@ -596,6 +730,16 @@ h3 {
 
   .offer-notes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-layout {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 2.5rem;
+  }
+
+  .audit-form {
+    padding-left: 2.25rem;
+    border-left: 1px solid var(--line);
   }
 
   .hero-visual,

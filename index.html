@@ -13,6 +13,7 @@
     <meta property="og:image" content="https://imperium-batiment.fr/assets/img/imperium-batiment-hero.webp">
     <meta name="theme-color" content="#151515">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/audit-form.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#audit">Aller au contact</a>
@@ -214,16 +215,93 @@
 
       <section class="section audit-section" id="audit" aria-labelledby="audit-title">
         <div class="audit-box">
-          <p class="eyebrow">Audit offert sur demande</p>
-          <h2 id="audit-title">Faites le point sur votre visibilité et vos demandes entrantes.</h2>
-          <p>
-            Un échange court suffit pour identifier les priorités : présence locale, fiche Google,
-            messages commerciaux, appels entrants, WhatsApp et relances.
-          </p>
-          <div class="audit-actions">
-            <a class="button" href="tel:+33645938611">06 45 93 86 11</a>
-            <a class="button button-dark" href="https://wa.me/33645938611" rel="noopener">WhatsApp</a>
-            <a class="button button-ghost" href="mailto:contact@imperium-batiment.fr?subject=Demande%20d'audit%20Imperium%20B%C3%A2timent">Demande d'audit</a>
+          <div class="audit-layout">
+            <div class="audit-intro">
+              <p class="eyebrow">Audit offert sur demande</p>
+              <h2 id="audit-title">Faites le point sur votre visibilité et vos demandes entrantes.</h2>
+              <p>
+                Un échange court suffit pour identifier les priorités : présence locale, fiche Google,
+                messages commerciaux, appels entrants, WhatsApp et relances.
+              </p>
+              <div class="audit-actions">
+                <a class="button" href="tel:+33645938611">06 45 93 86 11</a>
+                <a class="button button-dark" href="https://wa.me/33645938611" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+
+            <form
+              class="audit-form"
+              id="audit-form"
+              data-endpoint="https://imperium-territoires-production-ccd1.up.railway.app/api/digital/public-needs"
+            >
+              <div class="form-field">
+                <label for="audit-name">Nom <span aria-hidden="true">*</span></label>
+                <input id="audit-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" required>
+              </div>
+
+              <div class="form-field">
+                <label for="audit-company">Entreprise <span class="field-optional">(facultatif)</span></label>
+                <input id="audit-company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
+
+              <div class="form-field">
+                <label for="audit-phone">Téléphone <span aria-hidden="true">*</span></label>
+                <input id="audit-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required>
+              </div>
+
+              <div class="form-field">
+                <label for="audit-email">E-mail <span aria-hidden="true">*</span></label>
+                <input id="audit-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+              </div>
+
+              <div class="form-field">
+                <label for="audit-business">Métier <span aria-hidden="true">*</span></label>
+                <input id="audit-business" name="business" type="text" autocomplete="organization-title" minlength="2" maxlength="120" required>
+              </div>
+
+              <div class="form-field">
+                <label for="audit-city">Ville <span aria-hidden="true">*</span></label>
+                <input id="audit-city" name="city" type="text" autocomplete="address-level2" minlength="2" maxlength="120" required>
+              </div>
+
+              <div class="form-field form-field-wide">
+                <label for="audit-need-type">Besoin principal <span aria-hidden="true">*</span></label>
+                <select id="audit-need-type" name="needType" required>
+                  <option value="">Sélectionnez un besoin</option>
+                  <option value="Visibilité Google">Visibilité Google</option>
+                  <option value="Site vitrine">Site vitrine</option>
+                  <option value="Refonte site">Refonte site</option>
+                  <option value="Automatisation">Automatisation</option>
+                  <option value="IA métier">IA métier</option>
+                  <option value="Mini-application">Mini-application</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-wide">
+                <label for="audit-message">Message <span aria-hidden="true">*</span></label>
+                <textarea id="audit-message" name="message" rows="5" minlength="10" maxlength="1500" required></textarea>
+              </div>
+
+              <div class="honeypot" aria-hidden="true">
+                <label for="audit-website">Site web</label>
+                <input id="audit-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <label class="consent-field form-field-wide" for="audit-consent">
+                <input id="audit-consent" name="consent" type="checkbox" required>
+                <span>J'accepte d'être recontacté au sujet de ma demande d'audit. <span aria-hidden="true">*</span></span>
+              </label>
+
+              <div class="form-submit form-field-wide">
+                <button class="button" type="submit" data-idle-label="Envoyer ma demande">Envoyer ma demande</button>
+                <p class="form-status" id="audit-form-status" role="status" aria-live="polite"></p>
+                <p class="form-fallback" id="audit-form-fallback" hidden>
+                  Vous pouvez aussi nous écrire directement sur
+                  <a href="https://wa.me/33645938611" rel="noopener">WhatsApp</a>.
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </section>
